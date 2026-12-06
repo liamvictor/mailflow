@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Types &amp; Copywriting Frameworks (AIDA, PAS, BAB, FAB, 4 Ps) | Email Copywriting</title>
+  <meta name="description" content="Compare five proven email copywriting frameworks — AIDA, PAS, BAB, FAB, and 4 Ps — with step-by-step word limits, decision prompts, and complete worked examples." />
+  <style>
+    /* ==========================================================================
+       SHARED DESIGN TOKENS & BASE TYPOGRAPHY
+       ========================================================================== */
+    :root {
+      --bg-page: #f9f8f6;
+      --surface-card: #ffffff;
+      --surface-soft: #f4f3ef;
+      --surface-hover: #eceae4;
+
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+
+      --border-subtle: #e7e5e4;
+      --border-medium: #d6d3d1;
+
+      --blue: #255a8a;
+      --blue-tint: #eef5fc;
+      --blue-border: #bfd6ec;
+
+      --rose: #a63744;
+      --rose-tint: #fdf2f3;
+      --rose-border: #edc2c7;
+
+      --green: #226b54;
+      --green-tint: #eef8f4;
+      --green-border: #b8dfd0;
+
+      --amber: #8a561a;
+      --amber-tint: #fdf6ec;
+      --amber-border: #ebd2b2;
+
+      --plum: #5b428a;
+      --plum-tint: #f4f0fa;
+      --plum-border: #d4c6ec;
+
+      --active-accent: var(--blue);
+      --active-tint: var(--blue-tint);
+      --active-border: var(--blue-border);
+
+      --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.04), 0 4px 16px rgba(28, 25, 23, 0.04);
+      --shadow-elevated: 0 12px 32px rgba(28, 25, 23, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shell-max: 1440px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    @media (max-width: 640px) {
+      html {
+        font-size: 16.5px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      background-image: linear-gradient(180deg, var(--active-tint) 0%, var(--bg-page) 340px);
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ==========================================================================
+       COMMON STICKY HEADER (IDENTICAL ACROSS ALL 3 PAGES)
+       ========================================================================== */
+    .app-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 3px solid var(--active-accent);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 0.85rem 1.75rem;
+    }
+
+    .header-inner {
+      max-width: var(--shell-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.9rem 1rem;
+    }
+
+    @media (max-width: 1240px) {
+      .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+      justify-self: start;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--active-accent), #1c1917);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .version-badge {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      padding-left: 0.55rem;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .page-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-self: center;
+      gap: 0.25rem;
+    }
+
+    .page-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.4rem 0.85rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .page-nav-link:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--border-medium);
+    }
+
+    .page-nav-link.active {
+      color: var(--active-accent);
+      border-bottom-color: var(--active-accent);
+    }
+
+    .nav-step {
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .page-nav-link.active .nav-step {
+      color: var(--active-accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-self: end;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       SHARED BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.52rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, filter 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--active-accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.92);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-header-link {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+      padding: 0.42rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    .btn-header-link:hover {
+      background: var(--surface-soft);
+    }
+
+    /* ==========================================================================
+       WIDE PAGE SHELL & TWO-COLUMN LAYOUT
+       ========================================================================== */
+    .page-shell {
+      max-width: var(--shell-max);
+      margin: 0 auto;
+      padding: 1.75rem 1.75rem 4rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 1.25rem 1rem 3rem;
+      }
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    /* Sticky Contents Card */
+    .side-nav {
+      position: sticky;
+      top: 5.25rem;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 1.25rem 1.25rem 1.35rem;
+    }
+
+    @media (max-width: 1020px) {
+      .side-nav {
+        position: static;
+      }
+    }
+
+    .side-nav-heading {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .side-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .side-nav-list a {
+      display: block;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid transparent;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      line-height: 1.35;
+    }
+
+    .side-nav-list a:hover {
+      color: var(--text-primary);
+      background: var(--surface-soft);
+    }
+
+    .side-nav-list a.active {
+      color: var(--active-accent);
+      background: var(--active-tint);
+      border-left-color: var(--active-accent);
+    }
+
+    .side-nav-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .back-top-link {
+      display: inline-block;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      width: 100%;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .back-top-link:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 1020px) {
+      .back-top-link {
+        display: none;
+      }
+    }
+
+    /* Main Wide Content Column */
+    .content-stream {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Shared Card Styles */
+    .section-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 1.75rem 2rem;
+      scroll-margin-top: 5.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .section-card {
+        padding: 1.35rem;
+      }
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--active-accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 78ch;
+      margin-bottom: 1.35rem;
+    }
+
+    /* Wide Comparison Matrix */
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--surface-card);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .matrix-table th {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 0.72rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .matrix-table td {
+      padding: 0.78rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: middle;
+      line-height: 1.48;
+    }
+
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .fw-link {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding-left: 0.6rem;
+      border-left: 3px solid currentColor;
+      text-decoration: none;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .fw-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .fw-link.blue  { color: var(--blue); }
+    .fw-link.rose  { color: var(--rose); }
+    .fw-link.green { color: var(--green); }
+    .fw-link.amber { color: var(--amber); }
+    .fw-link.plum  { color: var(--plum); }
+
+    /* Framework Section Cards */
+    .framework-card {
+      border-top: 3px solid var(--accent);
+    }
+
+    .framework-card[data-accent="blue"]  { --accent: var(--blue);  --accent-tint: var(--blue-tint);  --accent-border: var(--blue-border); }
+    .framework-card[data-accent="rose"]  { --accent: var(--rose);  --accent-tint: var(--rose-tint);  --accent-border: var(--rose-border); }
+    .framework-card[data-accent="green"] { --accent: var(--green); --accent-tint: var(--green-tint); --accent-border: var(--green-border); }
+    .framework-card[data-accent="amber"] { --accent: var(--amber); --accent-tint: var(--amber-tint); --accent-border: var(--amber-border); }
+    .framework-card[data-accent="plum"]  { --accent: var(--plum);  --accent-tint: var(--plum-tint);  --accent-border: var(--plum-border); }
+
+    .fw-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .fw-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .fw-length {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fw-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .fw-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 720px) {
+      .fw-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fw-aim {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .fw-aim strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Two-Column Wide Framework Split (Stages Left + Example Sheet Right) */
+    .fw-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .fw-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .stage-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 0.95rem 1.1rem;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .stage-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .stage-limit {
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .stage-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .stage-goal {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 0.55rem;
+    }
+
+    .decision-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+    }
+
+    .decision-list em {
+      color: var(--text-primary);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* Example Email Sheet (matching Live Email Preview in Generator) */
+    .example-sheet {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .example-sheet-header {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.8rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .example-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .example-context {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .example-subject {
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .example-subject span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .example-body {
+      padding: 1.1rem 1.15rem;
+    }
+
+    .example-body p {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.62;
+      margin-bottom: 0.75rem;
+    }
+
+    .example-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .example-footer {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.15rem;
+    }
+
+    .fw-try-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 0.58rem 0.95rem;
+      border-radius: var(--radius-sm);
+      transition: filter 0.15s ease;
+    }
+
+    .fw-try-btn:hover {
+      filter: brightness(0.92);
+    }
+
+    .fw-ref-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Next Step Footer Card */
+    .footer-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+
+    .footer-cta-copy {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .footer-cta-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .footer-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>
+        </div>
+        <span class="brand-title">Email Copywriting</span>
+        <span class="version-badge" title="Guide version">v3.5</span>
+      </a>
+
+      <nav class="page-nav" aria-label="Main navigation">
+        <a class="page-nav-link" href="index.html">
+          <span class="nav-step" aria-hidden="true">01</span> Email Flows
+        </a>
+        <a class="page-nav-link active" href="email-types.html" aria-current="page">
+          <span class="nav-step" aria-hidden="true">02</span> Email Types
+        </a>
+        <a class="page-nav-link" href="flowchart.html">
+          <span class="nav-step" aria-hidden="true">03</span> Email Generator
+        </a>
+      </nav>
+
+      <div class="header-right">
+        <a class="btn btn-header-link" href="flowchart.html">Next: Email Generator &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <div class="layout">
+
+      <!-- STICKY INTERNAL NAVIGATION -->
+      <aside class="side-nav" aria-label="On this page">
+        <div class="side-nav-heading">On This Page</div>
+        <ul class="side-nav-list">
+          <li>
+            <a href="#overview" class="active">
+              Choosing an email type
+              <span class="side-nav-sub">Quick comparison</span>
+            </a>
+          </li>
+          <li>
+            <a href="#aida">
+              1. AIDA
+              <span class="side-nav-sub">Introduce something new</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pas">
+              2. PAS
+              <span class="side-nav-sub">Solve an urgent problem</span>
+            </a>
+          </li>
+          <li>
+            <a href="#bab">
+              3. BAB
+              <span class="side-nav-sub">Show a better way</span>
+            </a>
+          </li>
+          <li>
+            <a href="#fab">
+              4. FAB
+              <span class="side-nav-sub">Announce a feature or update</span>
+            </a>
+          </li>
+          <li>
+            <a href="#four-ps">
+              5. 4 Ps
+              <span class="side-nav-sub">Win over sceptical buyers</span>
+            </a>
+          </li>
+        </ul>
+        <a class="back-top-link" href="#top">&uarr; Back to top</a>
+      </aside>
+
+      <!-- MAIN WIDE CONTENT COLUMN -->
+      <main class="content-stream">
+
+        <section class="section-card" id="overview">
+          <div class="section-eyebrow">Part 2 of 3 &middot; Sorts of Emails</div>
+          <h1 class="section-title">Five proven email structures and when to use each</h1>
+          <p class="section-desc">
+            Every email in a nurture flow works better when it follows a single, clear narrative arc. Pick the framework below that matches your reader's mindset, keep each stage within its word limit, and end with one straightforward next step.
+          </p>
+
+          <div class="matrix-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Stages</th>
+                  <th>Best used when&hellip;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a class="fw-link blue" href="#aida">AIDA</a></td>
+                  <td>Attention &rarr; Interest &rarr; Desire &rarr; Action</td>
+                  <td>Cold outreach, new products, or readers unfamiliar with your offer.</td>
+                </tr>
+                <tr>
+                  <td><a class="fw-link rose" href="#pas">PAS</a></td>
+                  <td>Problem &rarr; Agitate &rarr; Solution</td>
+                  <td>Your reader faces an urgent bottleneck, compliance gap, or daily risk.</td>
+                </tr>
+                <tr>
+                  <td><a class="fw-link green" href="#bab">BAB</a></td>
+                  <td>Before &rarr; After &rarr; Bridge</td>
+                  <td>Upgrades, smoother workflows, or picturing a clear return on investment.</td>
+                </tr>
+                <tr>
+                  <td><a class="fw-link amber" href="#fab">FAB</a></td>
+                  <td>Feature &rarr; Advantage &rarr; Benefit</td>
+                  <td>Product updates, new tools, portal enhancements, and feature launches.</td>
+                </tr>
+                <tr>
+                  <td><a class="fw-link plum" href="#four-ps">4 Ps</a></td>
+                  <td>Picture &rarr; Promise &rarr; Prove &rarr; Push</td>
+                  <td>Sceptical B2B buyers, leadership pitches, and high-consideration offers.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- FRAMEWORK 1: AIDA -->
+        <section class="section-card framework-card" id="aida" data-accent="blue">
+          <div class="fw-top">
+            <div class="fw-meta">Email Type 1 &middot; Introduce Something New</div>
+            <span class="fw-length">4 Stages &middot; ~145 Words Max</span>
+          </div>
+          <h2 class="fw-title">AIDA (Attention, Interest, Desire, Action)</h2>
+
+          <div class="fw-summary-grid">
+            <p class="fw-aim">
+              <strong>Best for</strong>
+              Cold outreach, new products, or readers who do not know your offer yet.
+            </p>
+            <p class="fw-aim">
+              <strong>Triage trigger</strong>
+              Are you introducing something new to an audience that needs context before they care?
+            </p>
+          </div>
+
+          <div class="fw-workspace">
+            <ol class="stage-list">
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 1 &middot; Attention</span>
+                  <span class="stage-limit">Max 25 words</span>
+                </div>
+                <div class="stage-name">Opening hook</div>
+                <p class="stage-goal">Earn the reader's focus in one crisp opening sentence.</p>
+                <ul class="decision-list">
+                  <li><em>Share a surprising fact:</em> Open with a specific number or bold observation relevant to their day.</li>
+                  <li><em>Ask a thoughtful question:</em> Pose a direct question that makes them reflect on how they handle this today.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 2 &middot; Interest</span>
+                  <span class="stage-limit">Max 45 words</span>
+                </div>
+                <div class="stage-name">Why it matters now</div>
+                <p class="stage-goal">Connect your opening line to a real priority so they keep reading.</p>
+                <ul class="decision-list">
+                  <li><em>Point to a timely shift:</em> Tie the hook to a wider regulatory, market, or sector change happening right now.</li>
+                  <li><em>Describe a familiar frustration:</em> Summarise what normally happens behind the scenes so they feel understood.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 3 &middot; Desire</span>
+                  <span class="stage-limit">Max 50 words</span>
+                </div>
+                <div class="stage-name">The real-world payoff</div>
+                <p class="stage-goal">Show what improves once your product or service is in place.</p>
+                <ul class="decision-list">
+                  <li><em>Results &amp; numbers (ROI):</em> Focus on measurable outcomes such as hours saved, fewer errors, or faster turnaround.</li>
+                  <li><em>Peace of mind &amp; relief:</em> Highlight confidence, calm, and freedom from repetitive busywork.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 4 &middot; Action</span>
+                  <span class="stage-limit">Max 25 words</span>
+                </div>
+                <div class="stage-name">One simple next step</div>
+                <p class="stage-goal">Close with a single, low-pressure link so the reader knows exactly what to do.</p>
+                <ul class="decision-list">
+                  <li><em>Invite them to book or view:</em> Suggest a brief 10-minute demo or walkthrough at your main link.</li>
+                  <li><em>Share a quick tour:</em> Offer a zero-obligation overview or interactive guide on your landing page.</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="example-sheet">
+              <div class="example-sheet-header">
+                <span class="example-eyebrow">Worked Example</span>
+                <span class="example-context">Acme Advisory: Tax &amp; Audit Hub</span>
+              </div>
+              <div class="example-subject">
+                <span>Subject</span>
+                Faster answers on tax legislation ahead of tax return season
+              </div>
+              <div class="example-body">
+                <p>Accountancy teams spend an average of 7 hours every week hunting through HMRC manuals and scattered legislation notes.</p>
+                <p>With tax legislation, HMRC scrutiny, and reporting standards evolving rapidly, practices cannot afford to rely on memory or static notes. Clients expect fast, defensible answers every time.</p>
+                <p>Practices using Tax &amp; Audit Hub from Acme Advisory cut technical research time by up to half, turning complex questions on tax legislation and client advisory into clear, defensible client advice in minutes.</p>
+                <p>See how Tax &amp; Audit Hub supports practices and book a brief 10-minute demo here: https://www.example.co.uk</p>
+              </div>
+              <div class="example-footer">
+                <a class="fw-try-btn" href="flowchart.html?framework=AIDA">Draft an AIDA email in Generator &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FRAMEWORK 2: PAS -->
+        <section class="section-card framework-card" id="pas" data-accent="rose">
+          <div class="fw-top">
+            <div class="fw-meta">Email Type 2 &middot; Solve an Urgent Problem</div>
+            <span class="fw-length">3 Stages &middot; ~125 Words Max</span>
+          </div>
+          <h2 class="fw-title">PAS (Problem, Agitate, Solution)</h2>
+
+          <div class="fw-summary-grid">
+            <p class="fw-aim">
+              <strong>Best for</strong>
+              Readers who already face a frustrating bottleneck, compliance headache, or costly risk.
+            </p>
+            <p class="fw-aim">
+              <strong>Triage trigger</strong>
+              Are you addressing an urgent, felt pain point where the status quo is actively costing them?
+            </p>
+          </div>
+
+          <div class="fw-workspace">
+            <ol class="stage-list">
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 1 &middot; Problem</span>
+                  <span class="stage-limit">Max 30 words</span>
+                </div>
+                <div class="stage-name">Name the pain point</div>
+                <p class="stage-goal">State the exact friction in your opening sentence so the reader nods immediately.</p>
+                <ul class="decision-list">
+                  <li><em>Wasted time &amp; manual work:</em> Call out the repetitive day-to-day bottleneck they wrestle with.</li>
+                  <li><em>Compliance or costly errors:</em> Highlight the hidden risk or regulatory gap they are currently carrying.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 2 &middot; Agitate</span>
+                  <span class="stage-limit">Max 50 words</span>
+                </div>
+                <div class="stage-name">Cost of leaving it unfixed</div>
+                <p class="stage-goal">Show calmly what happens if nothing changes, without sounding dramatic or pushy.</p>
+                <ul class="decision-list">
+                  <li><em>Business &amp; financial cost:</em> Show how small delays compound into penalties, lost revenue, or stalled growth.</li>
+                  <li><em>Team stress &amp; burnout:</em> Highlight the human cost &mdash; late evenings, constant chasing, and reactive firefighting.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 3 &middot; Solution</span>
+                  <span class="stage-limit">Max 45 words</span>
+                </div>
+                <div class="stage-name">Clear relief &amp; single link</div>
+                <p class="stage-goal">Present your offer as the straightforward fix and finish with one clear website link.</p>
+                <ul class="decision-list">
+                  <li><em>Automate &amp; simplify:</em> Position your product as the practical way to remove the bottleneck in one hub.</li>
+                  <li><em>Guided, fast setup:</em> Reassure them how quickly they can get relief without disrupting daily work.</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="example-sheet">
+              <div class="example-sheet-header">
+                <span class="example-eyebrow">Worked Example</span>
+                <span class="example-context">Acme Advisory: Care Compliance Hub</span>
+              </div>
+              <div class="example-subject">
+                <span>Subject</span>
+                Taking the stress out of care policies and audits
+              </div>
+              <div class="example-body">
+                <p>Out-of-date care policies or incomplete self-audits can hold back your CQC or regulator rating, even when your frontline care is outstanding.</p>
+                <p>Instead of going home proud after a shift supporting residents, registered managers end up spending evenings and weekends catching up on policy folders and worrying about unannounced inspections.</p>
+                <p>Care Compliance Hub by Acme Advisory puts hundreds of up-to-date model care policies, CQC/regulator self-audits, and training tools in one easy hub. Explore it here: https://www.example.co.uk/care</p>
+              </div>
+              <div class="example-footer">
+                <a class="fw-try-btn" href="flowchart.html?framework=PAS">Draft a PAS email in Generator &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FRAMEWORK 3: BAB -->
+        <section class="section-card framework-card" id="bab" data-accent="green">
+          <div class="fw-top">
+            <div class="fw-meta">Email Type 3 &middot; Show a Better Way</div>
+            <span class="fw-length">3 Stages &middot; ~130 Words Max</span>
+          </div>
+          <h2 class="fw-title">BAB (Before, After, Bridge)</h2>
+
+          <div class="fw-summary-grid">
+            <p class="fw-aim">
+              <strong>Best for</strong>
+              Upgrades, smoother workflows, or helping readers picture a clear return on investment.
+            </p>
+            <p class="fw-aim">
+              <strong>Triage trigger</strong>
+              Does your reader accept their current clunky routine as &ldquo;just the way things are&rdquo; until they see a cleaner alternative?
+            </p>
+          </div>
+
+          <div class="fw-workspace">
+            <ol class="stage-list">
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 1 &middot; Before</span>
+                  <span class="stage-limit">Max 40 words</span>
+                </div>
+                <div class="stage-name">How things work today</div>
+                <p class="stage-goal">Describe their current routine plainly and fairly so they feel understood, not criticised.</p>
+                <ul class="decision-list">
+                  <li><em>Juggling separate tools:</em> Capture the scattered files, spreadsheets, and outdated documents they rely on today.</li>
+                  <li><em>Slow &amp; reactive process:</em> Summarise why their existing approach takes more effort than it should.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 2 &middot; After</span>
+                  <span class="stage-limit">Max 45 words</span>
+                </div>
+                <div class="stage-name">Picture the better outcome</div>
+                <p class="stage-goal">Paint a concrete picture of how smooth work feels once solved (hold off on pitching until the Bridge).</p>
+                <ul class="decision-list">
+                  <li><em>Speed &amp; clear visibility:</em> Start with &ldquo;Imagine&hellip;&rdquo; or &ldquo;Picture&hellip;&rdquo; to describe the calmer, faster routine.</li>
+                  <li><em>Time back for growth:</em> Show what their team can focus on once routine busywork disappears.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 3 &middot; Bridge</span>
+                  <span class="stage-limit">Max 45 words</span>
+                </div>
+                <div class="stage-name">How to get there</div>
+                <p class="stage-goal">Introduce your offer as the simple bridge between Before and After, followed by one website link.</p>
+                <ul class="decision-list">
+                  <li><em>Explain how it works:</em> Show in one clear sentence how your product delivers the &ldquo;After&rdquo; state.</li>
+                  <li><em>Share a similar customer:</em> Mention how a peer team made the shift and link to your page.</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="example-sheet">
+              <div class="example-sheet-header">
+                <span class="example-eyebrow">Worked Example</span>
+                <span class="example-context">Northstar People: HR Policy Toolkit</span>
+              </div>
+              <div class="example-subject">
+                <span>Subject</span>
+                From outdated Word templates to compliant HR policies
+              </div>
+              <div class="example-body">
+                <p>Right now, handling a routine HR query often means searching old drives, tweaking dated Word letters, and checking several websites for employment law updates.</p>
+                <p>Imagine opening one clean platform where every contract, policy template, letter, and employment law update is already current and ready to download in seconds.</p>
+                <p>HR Policy Toolkit from Northstar People puts thousands of up-to-date templates, daily employment law updates, and practical toolkits in one simple hub. Explore it here: https://www.example.co.uk/hr</p>
+              </div>
+              <div class="example-footer">
+                <a class="fw-try-btn" href="flowchart.html?framework=BAB">Draft a BAB email in Generator &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FRAMEWORK 4: FAB -->
+        <section class="section-card framework-card" id="fab" data-accent="amber">
+          <div class="fw-top">
+            <div class="fw-meta">Email Type 4 &middot; Announce a Feature or Update</div>
+            <span class="fw-length">3 Stages &middot; ~110 Words Max</span>
+          </div>
+          <h2 class="fw-title">FAB (Features, Advantages, Benefits)</h2>
+
+          <div class="fw-summary-grid">
+            <p class="fw-aim">
+              <strong>Best for</strong>
+              Product updates, new tool releases, helpline or portal enhancements, and feature announcements to existing users.
+            </p>
+            <p class="fw-aim">
+              <strong>Triage trigger</strong>
+              Are you announcing a new capability or product improvement?
+            </p>
+          </div>
+
+          <div class="fw-workspace">
+            <ol class="stage-list">
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 1 &middot; Feature</span>
+                  <span class="stage-limit">Max 25 words</span>
+                </div>
+                <div class="stage-name">What it is</div>
+                <p class="stage-goal">State the new feature, tool, or update factually and concisely.</p>
+                <ul class="decision-list">
+                  <li><em>Brand-new tool or service?</em> Lead with what it does in plain English.</li>
+                  <li><em>Upgrade to an existing service?</em> Highlight what has changed or become faster.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 2 &middot; Advantage</span>
+                  <span class="stage-limit">Max 40 words</span>
+                </div>
+                <div class="stage-name">Why it helps</div>
+                <p class="stage-goal">Explain how this feature works better than the old way or a manual alternative.</p>
+                <ul class="decision-list">
+                  <li><em>Does it save time?</em> Compare the automated step to manual effort.</li>
+                  <li><em>Does it reduce error?</em> Explain how it keeps records or policies consistent.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 3 &middot; Benefit + CTA</span>
+                  <span class="stage-limit">Max 45 words</span>
+                </div>
+                <div class="stage-name">What it means for them</div>
+                <p class="stage-goal">Translate the advantage into a personal or business outcome (peace of mind, saved hours, lower risk) and provide a single CTA.</p>
+                <ul class="decision-list">
+                  <li><em>Logical outcome?</em> Focus on hours saved per week or audit readiness.</li>
+                  <li><em>Emotional outcome?</em> Focus on confidence and reduced stress before an inspection.</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="example-sheet">
+              <div class="example-sheet-header">
+                <span class="example-eyebrow">Worked Example</span>
+                <span class="example-context">Product Update Template</span>
+              </div>
+              <div class="example-subject">
+                <span>Subject</span>
+                New CQC mock-inspection checklist now in your [Product] dashboard
+              </div>
+              <div class="example-body">
+                <p>We have added a new CQC mock-inspection checklist tool directly inside your [Product] dashboard.</p>
+                <p>Instead of cross-referencing guidance across multiple spreadsheets, the tool flags missing documentation automatically before an inspector arrives.</p>
+                <p>You walk into your next inspection knowing your paperwork is compliant and up to date. Explore the new tool here: [Landing Page URL]</p>
+              </div>
+              <div class="example-footer">
+                <a class="fw-try-btn" href="flowchart.html?framework=FAB">Draft a FAB email in Generator &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FRAMEWORK 5: 4 Ps -->
+        <section class="section-card framework-card" id="four-ps" data-accent="plum">
+          <div class="fw-top">
+            <div class="fw-meta">Email Type 5 &middot; Win Over Sceptical Buyers</div>
+            <span class="fw-length">4 Stages &middot; ~135 Words Max</span>
+          </div>
+          <h2 class="fw-title">4 Ps (Picture, Promise, Prove, Push)</h2>
+
+          <div class="fw-summary-grid">
+            <p class="fw-aim">
+              <strong>Best for</strong>
+              Sceptical B2B buyers, high-consideration services, compliance/regulatory pitches, and leadership outreach.
+            </p>
+            <p class="fw-aim">
+              <strong>Triage trigger</strong>
+              Does your audience need hard evidence and credibility before they will click?
+            </p>
+          </div>
+
+          <div class="fw-workspace">
+            <ol class="stage-list">
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 1 &middot; Picture</span>
+                  <span class="stage-limit">Max 35 words</span>
+                </div>
+                <div class="stage-name">Paint the scenario</div>
+                <p class="stage-goal">Create a vivid, relatable snapshot of a situation or outcome the reader cares about.</p>
+                <ul class="decision-list">
+                  <li><em>Aspirational picture?</em> Show a smooth, stress-free operation.</li>
+                  <li><em>Cautionary picture?</em> Show a sudden regulatory update or unexpected tribunal/inspection.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 2 &middot; Promise</span>
+                  <span class="stage-limit">Max 30 words</span>
+                </div>
+                <div class="stage-name">State what you deliver</div>
+                <p class="stage-goal">Make a clear, specific commitment about how your service delivers that picture.</p>
+                <ul class="decision-list">
+                  <li><em>Speed-led promise?</em> Focus on 24/7 access or rapid turnaround.</li>
+                  <li><em>Protection-led promise?</em> Focus on compliant templates and expert-backed advice.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 3 &middot; Prove</span>
+                  <span class="stage-limit">Max 45 words</span>
+                </div>
+                <div class="stage-name">Back it up with evidence</div>
+                <p class="stage-goal">Remove scepticism using hard data, client outcomes, credentials, or longevity.</p>
+                <ul class="decision-list">
+                  <li><em>Strong statistic?</em> Lead with numbers (clients supported, hours saved, success rate).</li>
+                  <li><em>Case study or credential?</em> Cite a real sector outcome or years of expertise.</li>
+                </ul>
+              </li>
+              <li class="stage-item">
+                <div class="stage-header">
+                  <span class="stage-badge">Stage 4 &middot; Push</span>
+                  <span class="stage-limit">Max 25 words</span>
+                </div>
+                <div class="stage-name">Direct call to action</div>
+                <p class="stage-goal">Give one clear, low-friction next step to claim the promise.</p>
+                <ul class="decision-list">
+                  <li><em>Warm audience?</em> Direct them to book a tailored walkthrough or demo.</li>
+                  <li><em>Colder audience?</em> Direct them to view a summary guide or service overview on the landing page.</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="example-sheet">
+              <div class="example-sheet-header">
+                <span class="example-eyebrow">Worked Example</span>
+                <span class="example-context">Leadership &amp; Compliance</span>
+              </div>
+              <div class="example-subject">
+                <span>Subject</span>
+                Specialist compliance backing whenever a staffing issue arises
+              </div>
+              <div class="example-body">
+                <p>Imagine handling a complex staffing issue or sudden regulatory change with an experienced specialist reviewing your exact paperwork within minutes.</p>
+                <p>With [Product] from [Brand], your team gets unlimited access to qualified advisers and legally vetted templates whenever an issue arises.</p>
+                <p>Over 10,000 UK organisations rely on [Brand] every year to stay compliant, cutting external consultancy costs while keeping policies aligned with current legislation.</p>
+                <p>See how [Product] fits your team's workflow: [Landing Page URL]</p>
+              </div>
+              <div class="example-footer">
+                <a class="fw-try-btn" href="flowchart.html?framework=FOUR_PS">Draft a 4 Ps email in Generator &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card footer-cta">
+          <div class="footer-cta-copy">
+            <div class="section-eyebrow">Next Step &middot; Part 3 of 3</div>
+            <p class="footer-cta-text">
+              Ready to write? Open the interactive Email Generator to tailor examples to your brand, keep every part within word limits, and export clean HTML or plain text.
+            </p>
+          </div>
+          <div class="footer-cta-actions">
+            <a class="btn btn-primary" href="flowchart.html">Open Email Generator &rarr;</a>
+            <a class="btn btn-secondary" href="index.html">&larr; Back to Email Flows</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const navLinks = Array.from(document.querySelectorAll(".side-nav-list a"));
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window && sections.length > 0) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => {
+              link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+            });
+          }
+        });
+      }, { rootMargin: "-18% 0px -65% 0px" });
+
+      sections.forEach(section => observer.observe(section));
+    }
+  </script>
+</body>
+</html>
