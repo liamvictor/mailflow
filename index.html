@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Email Flows &amp; Nurture Sequences | Email Copywriting</title>
+  <title>Email Flows &amp; Nurture Sequences | MailFlow</title>
   <meta name="description" content="Explore the four core email nurture flows — New Enquiry, Partner Introduction, Demo Follow-Up, and Quiet Prospect Re-Engagement — before choosing your email type and building your draft." />
   <style>
     /* ==========================================================================
@@ -192,14 +192,6 @@
       color: var(--active-accent);
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      justify-self: end;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
     /* ==========================================================================
        SHARED BUTTONS
        ========================================================================== */
@@ -226,28 +218,6 @@
 
     .btn-primary:hover {
       filter: brightness(0.92);
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      border-color: var(--border-medium);
-      color: var(--text-primary);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-soft);
-    }
-
-    .btn-header-link {
-      background: #ffffff;
-      color: var(--text-primary);
-      border-color: var(--border-medium);
-      padding: 0.42rem 0.85rem;
-      font-size: 0.84rem;
-    }
-
-    .btn-header-link:hover {
-      background: var(--surface-soft);
     }
 
     /* ==========================================================================
@@ -414,37 +384,28 @@
       margin-bottom: 1.35rem;
     }
 
-    /* 2x2 Principles Grid (matching subject-guide-grid in Generator) */
-    .principles-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+    /* Standard Editorial Headings & Paragraphs */
+    .principles-prose {
+      max-width: 78ch;
     }
 
-    @media (max-width: 720px) {
-      .principles-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .principle-item {
-      background: var(--surface-soft);
-      border-left: 3px solid var(--blue-border);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 0.9rem 1.1rem;
-    }
-
-    .principle-title {
-      font-size: 0.94rem;
+    .principle-heading {
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 0.2rem;
+      line-height: 1.35;
+      margin-top: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .principle-heading:first-child {
+      margin-top: 0;
     }
 
     .principle-text {
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       color: var(--text-secondary);
-      line-height: 1.52;
+      line-height: 1.6;
     }
 
     /* Sequence Cards */
@@ -474,13 +435,6 @@
       color: var(--accent);
     }
 
-    .seq-duration {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
     .seq-title {
       font-size: 1.4rem;
       font-weight: 700;
@@ -489,35 +443,30 @@
       margin-bottom: 1rem;
     }
 
-    .seq-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+    .seq-summary {
+      max-width: 78ch;
       margin-bottom: 1.5rem;
       padding-bottom: 1.35rem;
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    @media (max-width: 720px) {
-      .seq-summary-grid {
-        grid-template-columns: 1fr;
-      }
+    .seq-summary-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-top: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .seq-summary-heading:first-child {
+      margin-top: 0;
     }
 
     .seq-aim {
-      font-size: 0.93rem;
+      font-size: 0.95rem;
       color: var(--text-secondary);
-      line-height: 1.58;
-    }
-
-    .seq-aim strong {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-primary);
-      margin-bottom: 0.2rem;
+      line-height: 1.6;
     }
 
     /* Wide Multi-Column Step Cards */
@@ -539,7 +488,7 @@
       gap: 0.35rem;
     }
 
-    .step-day {
+    .step-label {
       font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -601,7 +550,7 @@
             <path d="m3 7 9 6 9-6"></path>
           </svg>
         </div>
-        <span class="brand-title">Email Copywriting</span>
+        <span class="brand-title">MailFlow</span>
         <span class="version-badge" title="Guide version">v3.5</span>
       </a>
 
@@ -616,10 +565,6 @@
           <span class="nav-step" aria-hidden="true">03</span> Email Generator
         </a>
       </nav>
-
-      <div class="header-right">
-        <a class="btn btn-header-link" href="email-types.html">Next: Email Types &rarr;</a>
-      </div>
     </div>
   </header>
 
@@ -674,23 +619,18 @@
             Most prospects are not ready to book a call or buy on the very first email. An email flow builds credibility gradually over several short messages, earning trust before asking for a meeting.
           </p>
 
-          <div class="principles-grid">
-            <div class="principle-item">
-              <div class="principle-title">One purpose per email</div>
-              <div class="principle-text">Keep every message focused on a single angle rather than repeating your full pitch each time.</div>
-            </div>
-            <div class="principle-item">
-              <div class="principle-title">Steady spacing</div>
-              <div class="principle-text">Leave 2 to 5 days between emails so you stay memorable without crowding a busy inbox.</div>
-            </div>
-            <div class="principle-item">
-              <div class="principle-title">Value before the ask</div>
-              <div class="principle-text">Lead with relevant context, peer proof, and calm reassurance before inviting a call.</div>
-            </div>
-            <div class="principle-item">
-              <div class="principle-title">Polite exit</div>
-              <div class="principle-text">Finish gracefully so prospects who are not ready today remember your brand and any introducing partner positively.</div>
-            </div>
+          <div class="principles-prose">
+            <h2 class="principle-heading">One purpose per email</h2>
+            <p class="principle-text">Keep every message focused on a single angle rather than repeating your full pitch each time.</p>
+
+            <h2 class="principle-heading">Steady spacing</h2>
+            <p class="principle-text">Leave 2 to 5 days between emails so you stay memorable without crowding a busy inbox.</p>
+
+            <h2 class="principle-heading">Value before the ask</h2>
+            <p class="principle-text">Lead with relevant context, peer proof, and calm reassurance before inviting a call.</p>
+
+            <h2 class="principle-heading">Polite exit</h2>
+            <p class="principle-text">Finish gracefully so prospects who are not ready today remember your brand and any introducing partner positively.</p>
           </div>
         </section>
 
@@ -698,44 +638,43 @@
         <section class="section-card sequence-card" id="new-enquiry" data-accent="blue">
           <div class="seq-top">
             <div class="seq-meta">Flow 1 &middot; Inbound Prospects</div>
-            <span class="seq-duration">5 Emails &middot; 14 Days</span>
           </div>
           <h2 class="seq-title">New Enquiry &amp; Download Nurture</h2>
 
-          <div class="seq-summary-grid">
+          <div class="seq-summary">
+            <h3 class="seq-summary-heading">What it aims to achieve</h3>
             <p class="seq-aim">
-              <strong>What it aims to achieve</strong>
               Turn someone who downloaded a guide, joined a webinar, or made an early enquiry into a warm prospecting conversation.
             </p>
+            <h3 class="seq-summary-heading">Best for</h3>
             <p class="seq-aim">
-              <strong>Best for</strong>
               Inbound leads who have shown mild interest but do not yet know enough about your offer to request a call.
             </p>
           </div>
 
           <ol class="step-grid">
             <li class="step-card">
-              <span class="step-day">Day 1</span>
+              <span class="step-label">Email #1</span>
               <div class="step-name">Welcome and deliver</div>
               <p class="step-goal">Send the promised resource straight away with a warm, human note and zero sales pressure.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 3</span>
+              <span class="step-label">Email #2</span>
               <div class="step-name">Share one practical tip</div>
               <p class="step-goal">Highlight a common bottleneck they recognise and offer a genuinely useful idea they can apply straight away.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 7</span>
+              <span class="step-label">Email #3</span>
               <div class="step-name">Show real-world proof</div>
               <p class="step-goal">Share the outcome a similar organisation achieved so the prospect can picture the same result.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 11</span>
+              <span class="step-label">Email #4</span>
               <div class="step-name">Answer common doubts</div>
               <p class="step-goal">Address the usual reasons prospects hesitate, such as setup time, team adoption, or disruption to daily work.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 14</span>
+              <span class="step-label">Email #5</span>
               <div class="step-name">Offer a gentle invitation</div>
               <p class="step-goal">Suggest one clear, low-pressure next step, such as a brief 10-minute walkthrough or a quick look at the product page.</p>
             </li>
@@ -746,39 +685,38 @@
         <section class="section-card sequence-card" id="partner-intro" data-accent="amber">
           <div class="seq-top">
             <div class="seq-meta">Flow 2 &middot; Warm Introductions</div>
-            <span class="seq-duration">4 Emails &middot; 14 Days</span>
           </div>
           <h2 class="seq-title">Partner Introduction Nurture</h2>
 
-          <div class="seq-summary-grid">
+          <div class="seq-summary">
+            <h3 class="seq-summary-heading">What it aims to achieve</h3>
             <p class="seq-aim">
-              <strong>What it aims to achieve</strong>
               Convert a warm introduction from a trusted partner, trade association, or referral contact into a direct conversation while protecting the partner's goodwill.
             </p>
+            <h3 class="seq-summary-heading">Best for</h3>
             <p class="seq-aim">
-              <strong>Best for</strong>
               Prospecting campaigns run in partnership with an industry body, adviser, co-marketing partner, or member benefit programme.
             </p>
           </div>
 
           <ol class="step-grid">
             <li class="step-card">
-              <span class="step-day">Day 1</span>
+              <span class="step-label">Email #1</span>
               <div class="step-name">Acknowledge the partner introduction</div>
               <p class="step-goal">Reference the partner clearly in the opening line, explain why they suggested connecting, and keep the tone helpful rather than salesy.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 4</span>
+              <span class="step-label">Email #2</span>
               <div class="step-name">Deliver tailored partner value</div>
               <p class="step-goal">Share a practical insight, checklist, or member benefit specifically relevant to the partner's audience so the introduction feels genuinely worthwhile.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 9</span>
+              <span class="step-label">Email #3</span>
               <div class="step-name">Share peer proof from the same community</div>
               <p class="step-goal">Show how similar organisations within that partner's network or sector solved a shared challenge and saved time.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 14</span>
+              <span class="step-label">Email #4</span>
               <div class="step-name">Respectful wrap-up</div>
               <p class="step-goal">Offer one easy option to book a brief introductory chat or explore the partner page, and politely close out if the timing is not right.</p>
             </li>
@@ -789,44 +727,43 @@
         <section class="section-card sequence-card" id="demo-followup" data-accent="green">
           <div class="seq-top">
             <div class="seq-meta">Flow 3 &middot; Active Evaluations</div>
-            <span class="seq-duration">5 Emails &middot; 12 Days</span>
           </div>
           <h2 class="seq-title">Demo &amp; Preview Follow-Up</h2>
 
-          <div class="seq-summary-grid">
+          <div class="seq-summary">
+            <h3 class="seq-summary-heading">What it aims to achieve</h3>
             <p class="seq-aim">
-              <strong>What it aims to achieve</strong>
               Keep momentum warm after a walkthrough or pricing enquiry and help an active prospect decide with confidence.
             </p>
+            <h3 class="seq-summary-heading">Best for</h3>
             <p class="seq-aim">
-              <strong>Best for</strong>
               Prospects who have already seen your product or service and may now be comparing options or consulting colleagues.
             </p>
           </div>
 
           <ol class="step-grid">
             <li class="step-card">
-              <span class="step-day">Day 1</span>
+              <span class="step-label">Email #1</span>
               <div class="step-name">Warm recap</div>
               <p class="step-goal">Summarise the main priority they mentioned and leave one clear link that is easy to forward internally.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 3</span>
+              <span class="step-label">Email #2</span>
               <div class="step-name">Spotlight one key time-saver</div>
               <p class="step-goal">Focus on a single weekly benefit that stood out, rather than listing every feature again.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 6</span>
+              <span class="step-label">Email #3</span>
               <div class="step-name">Share a peer outcome</div>
               <p class="step-goal">Show what the first 30 days typically look like for a similar team so moving ahead feels safe and predictable.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 9</span>
+              <span class="step-label">Email #4</span>
               <div class="step-name">Reassure on getting started</div>
               <p class="step-goal">Explain how smoothly setup works and how your team supports them without disrupting daily operations.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 12</span>
+              <span class="step-label">Email #5</span>
               <div class="step-name">Invite a clear decision</div>
               <p class="step-goal">Ask a simple, polite question so they can either move ahead or let you know if timing has shifted.</p>
             </li>
@@ -837,39 +774,38 @@
         <section class="section-card sequence-card" id="re-engagement" data-accent="rose">
           <div class="seq-top">
             <div class="seq-meta">Flow 4 &middot; Dormant Leads</div>
-            <span class="seq-duration">4 Emails &middot; 14 Days</span>
           </div>
           <h2 class="seq-title">Quiet Prospect Re-Engagement</h2>
 
-          <div class="seq-summary-grid">
+          <div class="seq-summary">
+            <h3 class="seq-summary-heading">What it aims to achieve</h3>
             <p class="seq-aim">
-              <strong>What it aims to achieve</strong>
               Reopen conversations with older enquiries or silent prospects without sounding pushy or repetitive.
             </p>
+            <h3 class="seq-summary-heading">Best for</h3>
             <p class="seq-aim">
-              <strong>Best for</strong>
               Past leads who went quiet months ago and may now face fresh deadlines, growth, or regulatory updates.
             </p>
           </div>
 
           <ol class="step-grid">
             <li class="step-card">
-              <span class="step-day">Day 1</span>
+              <span class="step-label">Email #1</span>
               <div class="step-name">Friendly check-in</div>
               <p class="step-goal">Acknowledge that time has passed with zero guilt and ask lightly if the topic is back on their radar.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 5</span>
+              <span class="step-label">Email #2</span>
               <div class="step-name">Share a timely update</div>
               <p class="step-goal">Lead with a genuine shift in legislation, deadlines, or sector standards that gives them a fresh reason to care.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 9</span>
+              <span class="step-label">Email #3</span>
               <div class="step-name">Simple before-and-after contrast</div>
               <p class="step-goal">Briefly compare the frustration of manual chasing with the calm of having one current, trusted system.</p>
             </li>
             <li class="step-card">
-              <span class="step-day">Day 14</span>
+              <span class="step-label">Email #4</span>
               <div class="step-name">Polite close-out</div>
               <p class="step-goal">Let them know you will stop following up, leave one helpful link for later, and end on a respectful note.</p>
             </li>
@@ -880,12 +816,11 @@
           <div class="footer-cta-copy">
             <div class="section-eyebrow">Next Step &middot; Part 2 of 3</div>
             <p class="footer-cta-text">
-              Once you have picked your flow, choose the best copywriting structure for each individual email &mdash; or jump straight into the interactive Email Generator.
+              Once you have picked your flow, choose the best copywriting structure for each individual email.
             </p>
           </div>
           <div class="footer-cta-actions">
             <a class="btn btn-primary" href="email-types.html">Explore Email Types &rarr;</a>
-            <a class="btn btn-secondary" href="flowchart.html">Open Email Generator</a>
           </div>
         </section>
 
