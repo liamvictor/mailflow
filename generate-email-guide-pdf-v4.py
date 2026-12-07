@@ -591,7 +591,29 @@ def draw_page_1(cr):
         width=CONTENT_W - 14.0,
         line_gap=4.6,
     )
-    y += sh + 34.0
+    y += sh + 20.0
+
+    # Author byline
+    _, b1_h = draw_text(
+        cr,
+        MARGIN_X,
+        y,
+        "<b>Liam Victor Delahunty</b>",
+        font=f"{SERIF} SemiBold 9.6",
+        color=INK["black"],
+        line_gap=0.0,
+    )
+    y += b1_h + 3.0
+    _, b2_h = draw_text(
+        cr,
+        MARGIN_X,
+        y,
+        "Head of Content &amp; SEO, Croner Limited",
+        font=f"{SERIF} 9.0",
+        color=INK["muted"],
+        line_gap=0.0,
+    )
+    y += b2_h + 28.0
 
     draw_hline(cr, MARGIN_X, PAGE_W - MARGIN_X, y, color=INK["black"], line_w=0.8)
     y += 30.0
@@ -1205,7 +1227,7 @@ def generate(pdf_path: str, preview_dir: str = None):
     cairo.cairo_pdf_surface_set_metadata(
         surface,
         CAIRO_PDF_METADATA_AUTHOR,
-        b"Business Writing Guide",
+        b"Liam Victor Delahunty, Head of Content & SEO, Croner Limited",
     )
     cairo.cairo_pdf_surface_set_metadata(
         surface,
