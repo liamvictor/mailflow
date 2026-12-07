@@ -547,11 +547,31 @@ def draw_white_page(cr, page_num: int, running_title: str = None):
             cr,
             MARGIN_X,
             FOOTER_Y,
+            "Liam Victor Delahunty",
+            font=f"{SERIF} 8.4",
+            color=INK["muted"],
+            line_gap=0.0,
+        )
+        draw_text(
+            cr,
+            MARGIN_X,
+            FOOTER_Y,
             str(page_num),
-            font=f"{SERIF} 8.8",
+            font=f"{SERIF} 8.4",
             color=INK["muted"],
             width=CONTENT_W,
             align=PANGO_ALIGN_CENTER,
+            line_gap=0.0,
+        )
+        draw_text(
+            cr,
+            MARGIN_X,
+            FOOTER_Y,
+            "December 2026",
+            font=f"{SERIF} 8.4",
+            color=INK["muted"],
+            width=CONTENT_W,
+            align=PANGO_ALIGN_RIGHT,
             line_gap=0.0,
         )
 
